@@ -1,32 +1,28 @@
-pipeline {                                    // Defines the start of the Jenkins pipeline
+pipeline {
 
-    agent any                                 // Run the pipeline on any available agent
+    agent any
 
-    environment {                             // Environment variables for the pipeline
-        PATH = "/opt/maven/bin:$PATH"         // Add Maven bin directory to the system PATH
+    environment {
+        PATH = "/opt/maven/bin:$PATH"
     }
 
-    stages {                                  // Start of stages block
+    stages {
 
-        stage('build') {                      // Build stage
+        stage('Build') {
             steps {
-                sh 'mvn clean deploy'         // Clean, build, and deploy the Maven project
+                sh 'mvn clean install'
             }
         }
 
-        stage('SonarQube Analysis') {         // SonarQube analysis stage
+        stage('SonarQube Analysis') {
 
             environment {
                 scannerHome = tool 'SonarQube Scanner'
-                                               // go to nanage jenkins tools and Use SonarQubeJenkins configured SonarScanner tool name
             }
 
             steps {
                 withSonarQubeEnv('SonarQube') {
-                                               // go to nanage jenkins system and Use SonarQube server configuration from Jenkins
-
                     sh "${scannerHome}/bin/sonar-scanner"
-                                               // Execute SonarScanner
                 }
             }
         }
