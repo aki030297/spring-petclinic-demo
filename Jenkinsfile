@@ -1,3 +1,6 @@
+//Define the URL of the Artifactory registory
+def registory = "https://trialjopvzf.jfrog.io/"
+
 pipeline {
 
     agent any
