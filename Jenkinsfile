@@ -1,5 +1,4 @@
-//Define the URL of the Artifactory registory
-//def registry = "https://trialjopvzf.jfrog.io/"
+def registry = "https://trialjopvzf.jfrog.io/"
 
 pipeline {
 
@@ -52,11 +51,11 @@ pipeline {
                 script {
 
                     echo "<----------- Jar Publish Started ----------->"
-					
+					echo "Artifactory URL: ${registry}"
 
 
                     def server = Artifactory.newServer(
-                        url: "https://trialjopvzf.jfrog.io/",
+                        url: registry,
                         credentialsId: "artifact-cred"
                     )
 
@@ -88,4 +87,3 @@ pipeline {
         }
     }
 }
-
