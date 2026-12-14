@@ -1,5 +1,5 @@
 //Define the URL of the Artifactory registory
-def registory = "https://trialjopvzf.jfrog.io/"
+def registry = "https://trialjopvzf.jfrog.io/"
 
 pipeline {
 
