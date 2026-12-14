@@ -1,4 +1,4 @@
-def registry = "https://trialjopvzf.jfrog.io/"
+def registry = 'https://trialjopvzf.jfrog.io/'
 
 pipeline {
 
@@ -87,3 +87,4 @@ pipeline {
         }
     }
 }
+
