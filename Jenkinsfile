@@ -65,7 +65,7 @@ pipeline {
                     {
                         "files": [
                             {
-                                "pattern": "jarstaging(*)",
+                                "pattern": "target/*.jar",
                                 "target": "akshay_repo-libs-release-local/{1}",
                                 "flat": "false",
                                 "props": "${properties}",
