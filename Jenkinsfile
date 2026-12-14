@@ -14,8 +14,7 @@ pipeline {                                               // Start of the Jenkins
 
                 echo "----------- build started -----------"
                                                         // Display build start message
-
-                sh 'mvn clean deploy -Dmaven.test.skip=true'
+                sh 'mvn clean install -Dmaven.test.skip=true'
                                                         // Clean previous build
                                                         // Build the project
                                                         // Deploy artifact
