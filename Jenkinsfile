@@ -1,60 +1,83 @@
-pipeline {                                               // Start of the Jenkins Pipeline
+pipeline {
 
-    agent any                                            // Run on any available Jenkins agent
+    agent any
 
-    environment {                                        // Global environment variables
-        PATH = "/opt/maven/bin:$PATH"                    // Add Maven path to system PATH
+    environment {
+        PATH = "/opt/maven/bin:$PATH"
     }
 
-    stages {                                             // Start of stages block
+    stages {
 
-        stage('build') {                                 // Build stage
-
-            steps {                                      // Steps executed during build
+        stage("build") {
+            steps {
 
                 echo "----------- build started -----------"
-                                                        // Display build start message
-                sh 'mvn clean install -Dmaven.test.skip=true'
-                                                        // Clean previous build
-                                                        // Build the project
-                                                        // Deploy artifact
-                                                        // Skip test execution
+
+                sh "mvn clean install -Dmaven.test.skip=true"
 
                 echo "----------- build completed -----------"
-                                                        // Display build completion message
             }
         }
 
-        stage('test') {                                  // Test stage
-
-            steps {                                      // Steps executed during testing
+        stage("test") {
+            steps {
 
                 echo "----------- unit test started -----------"
-                                                        // Display test start message
 
-                sh 'mvn surefire-report:report'
-                                                        // Generate Maven Surefire test report
+                sh "mvn surefire-report:report"
 
                 echo "----------- unit test completed -----------"
-                                                        // Display test completion message
             }
         }
 
-        stage('SonarQube analysis') {                    // SonarQube Analysis stage
+        stage('SonarQube analysis') {
 
-            environment {                                // Stage-specific environment
-
+            environment {
                 scannerHome = tool 'SonarQube Scanner'
-                                                        // Fetch SonarScanner tool configured in Jenkins
             }
 
             steps {
-
                 withSonarQubeEnv('SonarQube') {
-                                                        // Use configured SonarQube server
 
                     sh "${scannerHome}/bin/sonar-scanner"
-                                                        // Run SonarScanner analysis
+                }
+            }
+        }
+
+        stage("Jar Publish") {
+            steps {
+                script {
+
+                    echo "<----------- Jar Publish Started ----------->"
+
+                    def server = Artifactory.newServer(
+                        url: registry,
+                        credentialsId: "artifact-cred"
+                    )
+
+                    def properties = "buildid=${env.BUILD_ID},commitid=${GIT_COMMIT}"
+
+                    def uploadSpec = """
+                    {
+                        "files": [
+                            {
+                                "pattern": "jarstaging(*)",
+                                "target": "akshay_repo-libs-release-local/{1}",
+                                "flat": "false",
+                                "props": "${properties}",
+                                "exclusions": ["*.sha1","*.md5"]
+                            }
+                        ]
+                    }
+                    """
+
+                    def buildInfo = server.upload(uploadSpec)
+
+                    buildInfo.env.collect()
+
+                    server.publishBuildInfo(buildInfo)
+
+                    echo "<----------- Jar Publish Ended ----------->"
                 }
             }
         }
