@@ -66,7 +66,7 @@ pipeline {
                         "files": [
                             {
                                 "pattern": "target/*.jar",
-                                "target": "akshay_repo-libs-release-local/{1}",
+                                "target": "akshay_repo-libs-release-local",
                                 "flat": "false",
                                 "props": "${properties}",
                                 "exclusions": ["*.sha1","*.md5"]
@@ -87,4 +87,3 @@ pipeline {
         }
     }
 }
-
